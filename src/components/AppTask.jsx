@@ -14,8 +14,8 @@ export function AppTask() {
                         <h1 className="text-2xl font-bold">
                             Task Management
                         </h1>
-                        <p>
-                            
+                        <p className="text-md text-gray-600">
+                            Creating, changing the status of, and deleting tasks
                         </p>
                     </div>
                 </div>
