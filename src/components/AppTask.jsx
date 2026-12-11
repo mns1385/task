@@ -1,8 +1,9 @@
 import {ListTodo, Plus} from 'lucide-react'
+import AppButton from './ui/AppButton';
 
 export function AppTask() {
     return (
-        <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8">
+        <div className="bg-gray-200 w-full border border-b border-gray-300 min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8">
             
             <div className="flex items-center justify-between w-full p-3">
                 
@@ -21,7 +22,9 @@ export function AppTask() {
                 </div>
 
                 <div>
-                    
+                    <AppButton type="add" value="Add Task" size="lg" width="max">
+                        <Plus size={20}/>
+                    </AppButton>
                 </div>
             </div>
         </div>
