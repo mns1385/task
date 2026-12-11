@@ -1,9 +1,9 @@
-import { AppHeader } from "./components/AppHeader";
+import { AppTask } from "./components/AppTask";
 
 function App() {
     return (
-        <div className="w-full min-h-screen">
-            <AppHeader/>
+        <div className="flex justify-center w-full">
+            <AppTask/>
         </div>
     );
 }
