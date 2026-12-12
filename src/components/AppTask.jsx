@@ -1,13 +1,14 @@
 import {ListTodo, Plus} from 'lucide-react'
 import AppButton from './ui/AppButton';
-
-function addTask() {
-
-}
+import { TotalCard } from './tasks/TotalCard';
+import { useState } from 'react';
 
 export function AppTask() {
+    const tasks = useState()
+    const isLoading = useState(false)
+
     return (
-        <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8">
+        <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8 shadow-xl">
             
             {/*Header */}
             <div className="w-full p-2 md:p-3 lg:p-4 border-b border-gray-300">
@@ -42,20 +43,19 @@ export function AppTask() {
                 {/*Mobile Add Button */}
                 <div className='mt-5 md:hidden'>
                     <AppButton type="add" value="Add Task" size="md" width="full"
-                    onClick={addTask}>
+                    onClick={}>
                         <Plus size={18}/>
                     </AppButton>
                 </div>
             </div>
 
-            {/*Carts */}
-            <div>
-
+            {/*Cards */}
+            <div className='grad grad-cols-1 md:grad-cols-2 lg:grad-cols-3 gap-4 p-2 md:p-4 lg:p-6 w-full'>
+                <TotalCard status="total" tasks={tasks}/>
             </div>
 
             {/*Tasks */}
             <div>
-
                 {/*Search and filter */}
 
                 {/*Table */}
