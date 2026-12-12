@@ -1,13 +1,42 @@
 import {ListTodo, Plus} from 'lucide-react'
 import AppButton from './ui/AppButton';
 import { TotalCard } from './tasks/TotalCard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AppLoading } from './ui/AppLoading';
 
+const dataBase = import.meta.env.VITE_DATA_BASE
+
 export function AppTask() {
-    const [loading, setLoading] = useState(false)
-    const [openAddTask, setOpenAddTask] = useState(false)
-    const [tasks, setter] = useState([])
+    const [loading, setLoading] = useState(false);
+    const [openAddTask, setOpenAddTask] = useState(false);
+    const [tasks, setter] = useState([]);
+    const [error, setError] = useState(null);
+    const controller = useState(new AbortController());
+
+    async function getData() {
+        setLoading(true);
+        setError(null);
+
+        try {
+            const res = await fetch(dataBase, { signal: controller.signal});
+        
+            if (!res.ok) {
+                throw new Error("Error retrieving information!")
+            }
+            
+            const data = await res.json();
+            setter(data);
+
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setLoading(false);
+        }
+    }
+
+    useEffect(() => {
+        getData;
+    })
 
     return (
         <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8 shadow-xl">
@@ -59,11 +88,11 @@ export function AppTask() {
                 {!loading? <TotalCard status="cancelled" tasks={tasks}/>: <AppLoading/>}
             </div>
 
-            {/*Tasks */}
-            <div>
-                {/*Search and filter */}
+            
 
-                {/*Table */}
+            {/*Tasks */}
+            <div className='w-full'>
+
             </div>
         </div>
     );
