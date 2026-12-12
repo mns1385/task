@@ -20,14 +20,14 @@ export function TotalCard({status, tasks}) {
     const numTasks = number(tasks, status);
 
     return (
-        <div className={`p-2 bg-white hover:shadow-xl w-full ${classColor}`}>
+        <div className={`p-4 bg-white hover:shadow-xl w-full rounded-xl ${classColor}`}>
             <div className="flex items-center justify-center gap-2">
                 {Icon}
                 <h1 className="text-md font-bold text-center">
                     {title}
                 </h1>
             </div>
-            <h1 className="text-center w-full text-2xl font-bold">
+            <h1 className="text-center w-full text-3xl mt-4 font-bold">
                 {numTasks}
             </h1>
         </div>

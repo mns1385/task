@@ -2,10 +2,12 @@ import {ListTodo, Plus} from 'lucide-react'
 import AppButton from './ui/AppButton';
 import { TotalCard } from './tasks/TotalCard';
 import { useState } from 'react';
+import { AppLoading } from './ui/AppLoading';
 
 export function AppTask() {
-    const tasks = useState()
-    const isLoading = useState(false)
+    const [loading, setLoading] = useState(false)
+    const [openAddTask, setOpenAddTask] = useState(false)
+    const [tasks, setter] = useState([])
 
     return (
         <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8 shadow-xl">
@@ -34,7 +36,7 @@ export function AppTask() {
                     {/*Add Button */}
                     <div className='hidden md:inline-block'>
                         <AppButton type="add" value="Add Task" size="md" width="max"
-                        onClick={addTask}>
+                        onClick={() => setOpenAddTask((prev) => !prev)}>
                             <Plus size={18}/>
                         </AppButton>
                     </div>
@@ -43,15 +45,18 @@ export function AppTask() {
                 {/*Mobile Add Button */}
                 <div className='mt-5 md:hidden'>
                     <AppButton type="add" value="Add Task" size="md" width="full"
-                    onClick={}>
+                    onClick={() => setOpenAddTask((prev) => !prev)}>
                         <Plus size={18}/>
                     </AppButton>
                 </div>
             </div>
 
             {/*Cards */}
-            <div className='grad grad-cols-1 md:grad-cols-2 lg:grad-cols-3 gap-4 p-2 md:p-4 lg:p-6 w-full'>
-                <TotalCard status="total" tasks={tasks}/>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-2 md:p-4 lg:p-6 w-full'>
+                {!loading? <TotalCard status="total" tasks={tasks}/>: <AppLoading/>}
+                {!loading? <TotalCard status="done" tasks={tasks}/>: <AppLoading/>}
+                {!loading? <TotalCard status="waiting" tasks={tasks}/>: <AppLoading/>}
+                {!loading? <TotalCard status="cancelled" tasks={tasks}/>: <AppLoading/>}
             </div>
 
             {/*Tasks */}
