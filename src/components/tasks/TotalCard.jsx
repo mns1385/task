@@ -1,5 +1,4 @@
 import { CircleCheck, CircleDashed, RotateCw, Ban} from "lucide-react";
-import { useEffect, useState } from "react";
 
 const statuses = {
     total: {class: 'text-blue-500 bg-blue-200', title: 'Total Tasks', icon: <CircleCheck/>}, 
