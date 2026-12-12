@@ -3,6 +3,7 @@ import AppButton from './ui/AppButton';
 import { TotalCard } from './tasks/TotalCard';
 import { useEffect, useState } from 'react';
 import { AppLoading } from './ui/AppLoading';
+import AppError from './ui/AppError';
 
 const dataBase = import.meta.env.VITE_DATA_BASE
 
@@ -35,7 +36,7 @@ export function AppTask() {
     }
 
     useEffect(() => {
-        getData;
+        getData();
     })
 
     return (
@@ -88,7 +89,7 @@ export function AppTask() {
                 {!loading? <TotalCard status="cancelled" tasks={tasks}/>: <AppLoading/>}
             </div>
 
-            
+            {error && <AppError message={error} type="error"/>}
 
             {/*Tasks */}
             <div className='w-full'>

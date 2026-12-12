@@ -10,7 +10,7 @@ export default function AppError(props) {
     const {message, type} = props
 
     return (
-        <div className={`flex items-center justify-center gap-3 text-md border py-2 px-3 ${types[type].theme}`}>
+        <div className={`flex items-center justify-center gap-3 text-md border py-2 px-3 rounded-xl max-w-md mx-auto ${types[type].theme}`}>
             {types[type].icon}
             <h1>
                 {message}
