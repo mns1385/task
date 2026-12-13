@@ -2,7 +2,7 @@ import {ListTodo, RefreshCcw, Plus} from 'lucide-react'
 import AppButton from './ui/AppButton';
 import { TotalCard } from './tasks/TotalCard';
 import { useEffect, useState } from 'react';
-import { AppLoading } from './ui/AppLoading';
+import AppLoading from './ui/AppLoading';
 import AppError from './ui/AppError';
 import AddNew from './tasks/AddNew';
 import AppList from './tasks/AppList';

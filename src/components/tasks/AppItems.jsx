@@ -6,20 +6,19 @@ import AppLoading from "../ui/AppLoading";
 
 const dataBase = import.meta.env.VITE_DATA_BASE
 
-export function TaskItem({ item }) {
+export default function AppItems(item) {
     const [error, setError] = useState()
     const [loading, setLoading] = useState(false)
      
-    async function toggle(status) {
-        let item = item
-        item.status = status
-
+    async function setItem(status) {
+        
+        
         setLoading(true)
         setError(null)
         try {
             await fetch(`${dataBase}/${item.id}`, {
                 method: 'PUT',
-                body: JSON.stringify(item)
+                body: JSON.stringify(task)
             })
         } catch (err) {
             setError(err.message);
@@ -52,10 +51,10 @@ export function TaskItem({ item }) {
             {/* Actions */}
             <td className="p-4">
                 <div className="flex gap-2">
-                    <AppButton type="confirm" value={loading? '': 'Toggle'} width="max" onClick={toggle('done')}>
+                    <AppButton type="confirm" value={loading? '': 'Toggle'} width="max" onClick={setItem('done')}>
                         {loading? <AppLoading/> :<CircleDashed/>}
                     </AppButton>
-                    <AppButton type="delete" value={loading? '': 'Cancel'} width="max" onClick={toggle('cancelled')}>
+                    <AppButton type="delete" value={loading? '': 'Cancel'} width="max" onClick={setItem('cancelled')}>
                         {loading? <AppLoading/>: <Ban/>}
                     </AppButton>                   
                 </div>
