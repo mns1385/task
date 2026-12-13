@@ -6,10 +6,11 @@ const types = {
 }
 
 function AppButton(props) {
-    const {children ,type, size, width, value} = props
+    const {children ,type, size, width, value, onClick} = props
 
     return (
-        <button className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl font-bold border text-${size} ${types[type]} w-${width}`}>
+        <button onClick={onClick}
+        className={`flex items-center justify-center gap-2 py-2 px-3 rounded-xl font-bold border text-${size} ${types[type]} w-${width}`}>
             <span>
                 {children}
             </span>

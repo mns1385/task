@@ -1,9 +1,10 @@
-import {ListTodo, Plus} from 'lucide-react'
+import {ListTodo, RefreshCcw, Plus} from 'lucide-react'
 import AppButton from './ui/AppButton';
 import { TotalCard } from './tasks/TotalCard';
 import { useEffect, useState } from 'react';
 import { AppLoading } from './ui/AppLoading';
 import AppError from './ui/AppError';
+import AddNew from './tasks/AddNew';
 
 const dataBase = import.meta.env.VITE_DATA_BASE
 
@@ -12,12 +13,13 @@ export function AppTask() {
     const [openAddTask, setOpenAddTask] = useState(false);
     const [tasks, setter] = useState([]);
     const [error, setError] = useState(null);
-    const controller = useState(new AbortController());
 
     async function getData() {
-        setLoading(true);
-        setError(null);
+        const controller = new AbortController();
 
+        setError(null);
+        setLoading(true);
+        
         try {
             const res = await fetch(dataBase, { signal: controller.signal});
         
@@ -37,9 +39,11 @@ export function AppTask() {
 
     useEffect(() => {
         getData();
-    })
+    }, []);
 
     return (
+        <div>
+            {openAddTask && <AddNew onClose={() => setOpenAddTask(false)} onAdded={() => setOpenAddTask(false)}/>}
         <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8 shadow-xl">
             
             {/*Header */}
@@ -64,9 +68,14 @@ export function AppTask() {
                     </div>
 
                     {/*Add Button */}
-                    <div className='hidden md:inline-block'>
+                    <div className='hidden md:flex items-center justify-center gap-4'>
+                        <AppButton type="cancle" value="" size="md" width="max"
+                        onClick={() => getData()}>
+                            <RefreshCcw size={20}/>
+                        </AppButton>
+
                         <AppButton type="add" value="Add Task" size="md" width="max"
-                        onClick={() => setOpenAddTask((prev) => !prev)}>
+                        onClick={() => setOpenAddTask(true)}>
                             <Plus size={18}/>
                         </AppButton>
                     </div>
@@ -95,6 +104,7 @@ export function AppTask() {
             <div className='w-full'>
 
             </div>
+        </div>
         </div>
     );
 }
