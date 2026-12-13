@@ -1,65 +1,64 @@
 import { useState } from "react";
 import AppButton from "../ui/AppButton";
-import {CircleDashed, Ban} from "lucide-react";
-import AppError from "../ui/AppError";
+import { CircleDashed, Ban } from "lucide-react";
 import AppLoading from "../ui/AppLoading";
 
-const dataBase = import.meta.env.VITE_DATA_BASE
+const dataBase = import.meta.env.VITE_DATA_BASE;
 
-export default function AppItems(item) {
-    const [error, setError] = useState()
-    const [loading, setLoading] = useState(false)
-     
+export default function AppItems({ item }) {
+    const [loading, setLoading] = useState(false);
+
     async function setItem(status) {
-        
-        
-        setLoading(true)
-        setError(null)
+        setLoading(true);
         try {
             await fetch(`${dataBase}/${item.id}`, {
-                method: 'PUT',
-                body: JSON.stringify(task)
-            })
+            method: 'PUT',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...item, status: status })
+        });
         } catch (err) {
-            setError(err.message);
+            console.error(err.message);
         } finally {
-            setLoading(false)
+            setLoading(false);
         }
     }
-    
+
     return (
         <tr className="border-b border-gray-200 hover:bg-gray-50">
             {/* Title */}
             <td className="p-4 font-medium text-gray-800">
                 {item.title}
             </td>
-      
+
             {/* Description */}
-            <td className="p-4 text-gray-600">
+            <td className="p-4 text-gray-600 overflow-x-auto">
                 {item.description || '—'}
             </td>
-      
+
             {/* Status */}
             <td className="p-4">
-                <span className={`px-3 py-1 rounded-full text-sm font-medium ${item.status === 'done' 
-                ? 'bg-green-100 text-green-700' 
-                : 'bg-yellow-100 text-yellow-700'}`}>
-                    {item.status}
+                <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                item.status === 'done'
+                ? 'bg-green-100 text-green-700'
+                : item.status === 'cancelled'
+                ? 'bg-red-100 text-red-700'
+                : 'bg-yellow-100 text-yellow-700'
+                }`}>
+                {item.status}
                 </span>
             </td>
-      
+
             {/* Actions */}
             <td className="p-4">
                 <div className="flex gap-2">
-                    <AppButton type="confirm" value={loading? '': 'Toggle'} width="max" onClick={setItem('done')}>
-                        {loading? <AppLoading/> :<CircleDashed/>}
+                    <AppButton type="confirm" value="Toggle" width="max" onClick={() => setItem('done')}>
+                    {loading ? <AppLoading /> : <CircleDashed />}
                     </AppButton>
-                    <AppButton type="delete" value={loading? '': 'Cancel'} width="max" onClick={setItem('cancelled')}>
-                        {loading? <AppLoading/>: <Ban/>}
-                    </AppButton>                   
+                    <AppButton type="delete" value="Delete" width="max" onClick={() => setItem('cancelled')}>
+                    {loading ? <AppLoading /> : <Ban />}
+                    </AppButton>
                 </div>
             </td>
-            <AppError message={error}/>
         </tr>
     );
 }

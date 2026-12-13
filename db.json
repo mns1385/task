@@ -3,9 +3,10 @@
     {
       "title": "background",
       "description": "dcASDcadcaSdca",
-      "status": "waiting",
+      "status": "done",
       "dateAdd": "2026-12-13T11:31:22.099Z",
       "id": "mOZRoKo10to"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
