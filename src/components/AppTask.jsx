@@ -42,9 +42,8 @@ export function AppTask() {
     }, []);
 
     return (
-        <div>
-            {openAddTask && <AddNew onClose={() => setOpenAddTask(false)} onAdded={() => setOpenAddTask(false)}/>}
         <div className="bg-gray-200 w-full min-h-screen mx-4 md:mx-6 lg:mx-8 rounded-2xl my-4 p-4 md:p-6 lg:p-8 shadow-xl">
+            {openAddTask && <AddNew onClose={() => setOpenAddTask(false)} onAdded={() => {getData(); setOpenAddTask(false); }}/>}
             
             {/*Header */}
             <div className="w-full p-2 md:p-3 lg:p-4 border-b border-gray-300">
@@ -104,7 +103,6 @@ export function AppTask() {
             <div className='w-full'>
 
             </div>
-        </div>
         </div>
     );
 }
