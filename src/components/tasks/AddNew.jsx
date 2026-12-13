@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AppButton from "../ui/AppButton";
-import { Loader, Loader2Icon } from "lucide-react";
+import AppLoading from '../ui/AppLoading';
+import AppError from '../ui/AppError';
 const dataBase = import.meta.env.VITE_DATA_BASE;
 
 export default function AddNew({onClose, onAdded}) {
@@ -33,8 +34,6 @@ export default function AddNew({onClose, onAdded}) {
                 throw new Error("Error adding Task!")
             }
 
-
-
             const created = await res.json();
             onAdded(created);
         } catch (err) {
@@ -64,12 +63,14 @@ export default function AddNew({onClose, onAdded}) {
                         className="text-md mx-auto py-2 px-3 border border-gray-500 m-2 rounded-full w-full"/>
                     </form>
 
+                    {error && <AppError message={error} type="error"/>}
+
                     <div className="flex items-center justify-between mt-5">
                         <AppButton type="cancle" value="Cancel" onClick={onClose}>
                         </AppButton>
 
-                        <AppButton type="add" value="Add" width="max" onClick={addNew()}>
-                            {loading && <Ap}
+                        <AppButton type="add" value="Add" width="max" onClick={addNew}>
+                            {loading && <AppLoading/>}
                         </AppButton>
                     </div>
                 </div>
