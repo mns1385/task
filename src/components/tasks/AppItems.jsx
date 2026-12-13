@@ -1,8 +1,8 @@
 import { useState } from "react";
 import AppButton from "../ui/AppButton";
-import AppLoading from "../ui/AppLoading"
 import {CircleDashed, Ban} from "lucide-react";
 import AppError from "../ui/AppError";
+import AppLoading from "../ui/AppLoading";
 
 const dataBase = import.meta.env.VITE_DATA_BASE
 
