@@ -68,7 +68,7 @@ export default function AddNew({onClose, onAdded}) {
                         </label>
                         <input type="text" id="title" value={title}
                         onChange={(e) => setTitle(e.target.value)} 
-                        className="text-md mx-auto py-2 px-3 border border-gray-500 m-2 rounded-full w-full"/>
+                        className="text-md mx-auto py-2 px-3 m-2 rounded-full w-full border border-gray-400  hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"/>
 
                         <label htmlFor='description' className="text-md text-gray-700 font-bold">
                             Description (Optional) :
@@ -77,7 +77,7 @@ export default function AddNew({onClose, onAdded}) {
                             id="description" 
                             value={description}
                             onChange={(e) => setDescription(e.target.value)}
-                            className="text-md mx-auto py-2 px-3 border border-gray-500 m-2 rounded-xl w-full min-h-[80px]"
+                            className="text-md mx-auto py-2 px-3 m-2 rounded-xl w-full min-h-[80px] border border-gray-400  hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
                             placeholder="Enter task description..."/>
                     </form>
 

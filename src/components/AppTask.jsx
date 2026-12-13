@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { AppLoading } from './ui/AppLoading';
 import AppError from './ui/AppError';
 import AddNew from './tasks/AddNew';
+import AppList from './tasks/AppList';
 
 const dataBase = import.meta.env.VITE_DATA_BASE
 
@@ -101,7 +102,7 @@ export function AppTask() {
 
             {/*Tasks */}
             <div className='w-full'>
-
+                <AppList tasks={tasks}/>
             </div>
         </div>
     );

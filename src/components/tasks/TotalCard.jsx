@@ -1,8 +1,8 @@
 import { CircleCheck, CircleDashed, RotateCw, Ban} from "lucide-react";
 
 const statuses = {
-    total: {class: 'text-blue-500 bg-blue-200', title: 'Total Tasks', icon: <CircleCheck/>}, 
-    done: {class: 'text-green-500 bg-green-200', title: 'Done Tasks', icon: <CircleDashed/>},
+    total: {class: 'text-blue-500 bg-blue-200', title: 'Total Tasks', icon: <CircleDashed/>}, 
+    done: {class: 'text-green-500 bg-green-200', title: 'Done Tasks', icon: <CircleCheck/>},
     waiting: {class: 'text-orange-500 bg-orange-200', title: 'Waiting Tasks', icon: <RotateCw/>},
     cancelled: {class: 'text-red-500 bg-red-200', title: 'Cancelled Tasks', icon: <Ban/>} 
 };
