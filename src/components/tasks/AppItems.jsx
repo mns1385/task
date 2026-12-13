@@ -48,6 +48,11 @@ export default function AppItems({ item }) {
                 </span>
             </td>
 
+            {/*Date Created */}
+            <td className="p-4 font-medium text-gray-800">
+                {item.dateAdd}
+            </td>
+
             {/* Actions */}
             <td className="p-4">
                 <div className="flex gap-2">

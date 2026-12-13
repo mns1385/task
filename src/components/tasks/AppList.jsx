@@ -21,6 +21,7 @@ export default function AppList({ tasks }) {
                                     <th className="text-left p-4 font-bold text-gray-700">Title</th>
                                     <th className="text-left p-4 font-bold text-gray-700">Description</th>
                                     <th className="text-left p-4 font-bold text-gray-700">Status</th>
+                                    <th className="text-left p-4 font-bold text-gray-700">Date Created</th>
                                     <th className="text-left p-4 font-bold text-gray-700">Actions</th>
                                 </tr>
                             </thead>
